@@ -1,0 +1,293 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   // DOCTOR | ADMIN | TRIAGE
+  department   String?
+  licenseNo    String?
+  createdAt    DateTime @default(now())
+
+  reviews              DoctorReview[]
+  acknowledgedAlerts   EmergencyAlert[]  @relation("AlertAcknowledger")
+  reviewedSummaries    ClinicalSummary[] @relation("SummaryReviewer")
+  auditLogs            AuditLog[]
+}
+
+model Patient {
+  id           String    @id @default(cuid())
+  mrn          String    @unique
+  fullName     String
+  age          Int
+  dateOfBirth  String?
+  gender       String    // MALE | FEMALE | OTHER
+  mobile       String
+  abhaId       String?
+  isNewPatient Boolean   @default(true)
+  language     String    @default("en") // en | hi | gu
+  status       String    @default("CHECKED_IN") // CHECKED_IN | IN_INTERVIEW | EMERGENCY | WAITING_DOCTOR | IN_CONSULTATION | RETURNED_CLARIFICATION | COMPLETED
+  priority     String    @default("ROUTINE") // ROUTINE | URGENT | EMERGENCY
+  chiefSummary String?
+  kioskId      String?
+  registeredAt DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  consents         ConsentRecord[]
+  sessions         ClinicalSession[]
+  historyFields    ClinicalHistoryField[]
+  ayushAssessments AyushAssessment[]
+  documents        UploadedDocument[]
+  extractedEntities ExtractedEntity[]
+  timelineEvents   MedicalTimelineEvent[]
+  summaries        ClinicalSummary[]
+  emergencyAlerts  EmergencyAlert[]
+  reviews          DoctorReview[]
+}
+
+model ConsentRecord {
+  id                 String   @id @default(cuid())
+  patientId          String
+  language           String   @default("en")
+  dataCollection     Boolean  @default(false)
+  purposeProcessing  Boolean  @default(false)
+  historyRecording   Boolean  @default(false)
+  documentProcessing Boolean  @default(false)
+  hospitalSharing    Boolean  @default(false)
+  status             String   // ACCEPTED | DECLINED
+  audioPlayed        Boolean  @default(false)
+  version            String   @default("v1.0-demo")
+  consentedAt        DateTime @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+model ClinicalSession {
+  id                String    @id @default(cuid())
+  patientId         String
+  mode              String    @default("ALLOPATHIC") // ALLOPATHIC | AYUSH
+  status            String    @default("ACTIVE") // ACTIVE | PAUSED_EMERGENCY | COMPLETED
+  pathway           String    @default("GENERAL") // CHEST_PAIN | ABDOMINAL_PAIN | RESPIRATORY | GENERAL
+  currentStep       String    @default("chief_complaint")
+  completenessScore Int       @default(0)
+  aiEngineUsed      String    @default("DETERMINISTIC_ENGINE") // GEMINI | DETERMINISTIC_ENGINE
+  startedAt         DateTime  @default(now())
+  completedAt       DateTime?
+  durationSeconds   Int?
+
+  patient          Patient                @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  messages         ConversationMessage[]
+  historyFields    ClinicalHistoryField[]
+  ayushAssessment  AyushAssessment?
+  summary          ClinicalSummary?
+  alerts           EmergencyAlert[]
+}
+
+model ConversationMessage {
+  id                  String   @id @default(cuid())
+  sessionId           String
+  role                String   // PATIENT | ASSISTANT | SYSTEM
+  content             String
+  language            String   @default("en")
+  inputMode           String   @default("TEXT") // TEXT | VOICE | TAP
+  quickOptionsJson    String?
+  structuredPatchJson String?
+  createdAt           DateTime @default(now())
+
+  session ClinicalSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model ClinicalHistoryField {
+  id          String   @id @default(cuid())
+  patientId   String
+  sessionId   String?
+  section     String   // chiefComplaint | hpi | pmh | psh | medications | allergies | familyHistory | personalHistory | ros
+  fieldKey    String
+  label       String
+  value       String
+  status      String   @default("NEEDS_REVIEW") // VERIFIED | NEEDS_REVIEW | NOT_PROVIDED | CLARIFICATION_NEEDED
+  source      String   @default("PATIENT") // PATIENT | DOCUMENT | CLINICIAN
+  sourceDocId String?
+  confidence  Float?
+  updatedAt   DateTime @updatedAt
+
+  patient Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  session ClinicalSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@unique([patientId, section, fieldKey])
+}
+
+model AyushAssessment {
+  id             String   @id @default(cuid())
+  patientId      String
+  sessionId      String   @unique
+  prakriti       String?
+  vikriti        String?
+  sara           String?
+  samhanana      String?
+  pramana        String?
+  satmya         String?
+  sattva         String?
+  aharaShakti    String?
+  vyayamaShakti  String?
+  vaya           String?
+  aharaNotes     String?
+  viharaNotes    String?
+  status         String   @default("DRAFT") // DRAFT | COMPLETED | REVIEWED
+  updatedAt      DateTime @updatedAt
+
+  patient Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  session ClinicalSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model UploadedDocument {
+  id               String   @id @default(cuid())
+  patientId        String
+  docType          String   // PRESCRIPTION | LAB_REPORT | DISCHARGE_SUMMARY
+  fileName         String
+  mimeType         String
+  fileSize         Int
+  storagePath      String
+  docDate          String?
+  isSample         Boolean  @default(false)
+  ocrMode          String   @default("DEMO_OCR") // GEMINI | DEMO_OCR
+  ocrStatus        String   @default("NEEDS_REVIEW") // PROCESSED | NEEDS_REVIEW | VERIFIED
+  rawText          String?
+  patientNameFound String?
+  createdAt        DateTime @default(now())
+
+  patient  Patient                @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  entities ExtractedEntity[]
+  timeline MedicalTimelineEvent[]
+}
+
+model ExtractedEntity {
+  id                 String   @id @default(cuid())
+  documentId         String
+  patientId          String
+  category           String   // DIAGNOSIS | MEDICATION | LAB_TEST | PROCEDURE | HEADER
+  name               String
+  value              String
+  dosage             String?
+  frequency          String?
+  unit               String?
+  referenceRange     String?
+  isAbnormal         Boolean?
+  confidence         Float?
+  verificationStatus String   @default("NEEDS_REVIEW") // NEEDS_REVIEW | VERIFIED | CORRECTED | REJECTED
+  originalValue      String?
+  notes              String?
+  updatedAt          DateTime @updatedAt
+
+  document UploadedDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  patient  Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+model MedicalTimelineEvent {
+  id          String   @id @default(cuid())
+  patientId   String
+  eventDate   String?
+  dateKnown   Boolean  @default(false)
+  eventType   String   // PRESCRIPTION | LAB_REPORT | DISCHARGE_SUMMARY | DIAGNOSIS | MEDICATION | CURRENT_COMPLAINT | EMERGENCY_ALERT
+  title       String
+  description String
+  sourceDocId String?
+  sourceLabel String?
+  createdAt   DateTime @default(now())
+
+  patient   Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  sourceDoc UploadedDocument? @relation(fields: [sourceDocId], references: [id], onDelete: SetNull)
+}
+
+model ClinicalSummary {
+  id             String    @id @default(cuid())
+  patientId      String
+  sessionId      String?   @unique
+  status         String    @default("DRAFT") // DRAFT | NEEDS_CLARIFICATION | APPROVED | REJECTED
+  contentJson    String
+  missingJson    String    @default("[]")
+  alertsJson     String    @default("[]")
+  generatedBy    String    @default("DETERMINISTIC_ENGINE") // GEMINI | DETERMINISTIC_ENGINE
+  reviewedById   String?
+  reviewedAt     DateTime?
+  reviewNotes    String?
+  fhirBundleJson String?
+  abdmSyncStatus String    @default("DEMO_NOT_CONNECTED") // DEMO_NOT_CONNECTED | DEMO_SUBMITTED
+  abdmSyncedAt   DateTime?
+  version        Int       @default(1)
+  updatedAt      DateTime  @updatedAt
+
+  patient    Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  session    ClinicalSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  reviewedBy User?            @relation("SummaryReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviews    DoctorReview[]
+}
+
+model EmergencyAlert {
+  id                  String    @id @default(cuid())
+  patientId           String
+  sessionId           String?
+  ruleCode            String
+  severity            String    // HIGH | CRITICAL
+  title               String
+  triggerSymptomsJson String
+  guidanceMessage     String
+  status              String    @default("ACTIVE") // ACTIVE | ACKNOWLEDGED | RESOLVED
+  acknowledgedById    String?
+  acknowledgedAt      DateTime?
+  staffNote           String?
+  createdAt           DateTime  @default(now())
+
+  patient        Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  session        ClinicalSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  acknowledgedBy User?            @relation("AlertAcknowledger", fields: [acknowledgedById], references: [id], onDelete: SetNull)
+}
+
+model DoctorReview {
+  id        String   @id @default(cuid())
+  patientId String
+  summaryId String?
+  doctorId  String
+  action    String   // REVIEWED | EDITED | APPROVED | REJECTED | RETURNED_CLARIFICATION | CONSULTATION_COMPLETED
+  notes     String?
+  diffJson  String?
+  createdAt DateTime @default(now())
+
+  patient Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  summary ClinicalSummary? @relation(fields: [summaryId], references: [id], onDelete: SetNull)
+  doctor  User             @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorId      String?
+  actorRole    String   // PATIENT | DOCTOR | ADMIN | TRIAGE | SYSTEM
+  actorName    String
+  action       String
+  resourceType String
+  resourceId   String?
+  patientId    String?
+  detailsJson  String?
+  createdAt    DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
+
+model KioskDevice {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  name           String
+  location       String
+  status         String   @default("ONLINE") // ONLINE | BUSY | OFFLINE
+  sessionsToday  Int      @default(0)
+  avgDurationSec Int      @default(240)
+  lastHeartbeat  DateTime @default(now())
+}

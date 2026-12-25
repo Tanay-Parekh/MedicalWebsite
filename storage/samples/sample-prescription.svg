@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#ffffff"/>
+  <rect x="0" y="0" width="800" height="12" fill="#0f2942"/>
+  <text x="50" y="68" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#0f2942">CITY CARE CLINIC — OUTPATIENT PRESCRIPTION</text>
+  <text x="50" y="96" font-family="Arial, sans-serif" font-size="14" fill="#0d9488">DEMO SYNTHETIC RECORD — NOT A REAL MEDICAL DOCUMENT</text>
+  <text x="50" y="122" font-family="Arial, sans-serif" font-size="14" fill="#475569">Dr. S. Kulkarni, MD (Internal Medicine) | Demo Reg No: MMC-DEMO-4421</text>
+  <line x1="50" y1="145" x2="750" y2="145" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="185" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">Patient: Vikram Sharma (Demo)</text>
+  <text x="480" y="185" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">Date: 14 Oct 2026</text>
+  <text x="50" y="212" font-family="Arial, sans-serif" font-size="15" fill="#334155">Age / Gender: 64 Y / Male</text>
+  <text x="480" y="212" font-family="Arial, sans-serif" font-size="15" fill="#334155">BP: 144/88 mmHg | Pulse: 78/min</text>
+  <rect x="50" y="245" width="700" height="80" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="70" y="275" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f2942">Diagnosis / Assessment:</text>
+  <text x="70" y="303" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">• Type 2 Diabetes Mellitus (on follow-up)</text>
+  <text x="400" y="303" font-family="Arial, sans-serif" font-size="16" fill="#0f172a">• Essential Hypertension</text>
+  <text x="50" y="385" font-family="Georgia, serif" font-size="42" font-weight="bold" fill="#0d9488">Rx</text>
+  <line x1="50" y1="400" x2="750" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="65" y="450" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">1. Tab Metformin 500 mg</text>
+  <text x="90" y="478" font-family="Arial, sans-serif" font-size="15" fill="#334155">Dosage: 1 — 0 — 1 (Twice daily after meals) | Duration: 30 days</text>
+  <text x="65" y="535" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">2. Tab Telmisartan 40 mg</text>
+  <text x="90" y="563" font-family="Arial, sans-serif" font-size="15" fill="#334155">Dosage: 1 — 0 — 0 (Once daily in morning) | Duration: 30 days</text>
+  <text x="65" y="620" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">3. Tab Atorvastatin 10 mg</text>
+  <text x="90" y="648" font-family="Arial, sans-serif" font-size="15" fill="#334155">Dosage: 0 — 0 — 1 (Once daily at night) | Duration: 30 days</text>
+  <rect x="65" y="695" width="670" height="58" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-dasharray="6,4"/>
+  <text x="85" y="729" font-family="Arial, sans-serif" font-size="14" font-style="italic" fill="#92400e">4. [Handwritten note simulated as partially illegible — requires clinician review]</text>
+  <text x="50" y="810" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f2942">Advice:</text>
+  <text x="50" y="838" font-family="Arial, sans-serif" font-size="15" fill="#334155">Repeat HbA1c, Fasting Blood Glucose, Lipid Profile and Creatinine before next visit.</text>
+  <text x="50" y="866" font-family="Arial, sans-serif" font-size="15" fill="#334155">Low-salt, diabetic diet and 30 minutes brisk walking daily.</text>
+  <line x1="500" y1="935" x2="740" y2="935" stroke="#0f2942" stroke-width="1.5"/>
+  <text x="515" y="960" font-family="Arial, sans-serif" font-size="13" fill="#475569">Demo Physician Signature (Fictional)</text>
+</svg>

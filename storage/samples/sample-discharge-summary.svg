@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#ffffff"/>
+  <rect x="0" y="0" width="800" height="14" fill="#0d9488"/>
+  <text x="50" y="62" font-family="Arial, sans-serif" font-size="25" font-weight="bold" fill="#0f2942">SAHYADRI DEMO MULTI-SPECIALTY HOSPITAL</text>
+  <text x="50" y="88" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0d9488">INPATIENT DISCHARGE SUMMARY (SYNTHETIC SAMPLE)</text>
+  <line x1="50" y1="110" x2="750" y2="110" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="50" y="148" font-family="Arial, sans-serif" font-size="15" fill="#0f172a">Patient: Vikram Sharma (Demo) | 64 Y / Male</text>
+  <text x="50" y="176" font-family="Arial, sans-serif" font-size="15" fill="#334155">Admission Date: 16 Jun 2024</text>
+  <text x="420" y="176" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">Discharge Date: 19 Jun 2024</text>
+  <rect x="50" y="210" width="700" height="90" rx="8" fill="#f0f4f8" stroke="#cbd5e1"/>
+  <text x="70" y="242" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f2942">PRIMARY DIAGNOSIS AT DISCHARGE</text>
+  <text x="70" y="274" font-family="Arial, sans-serif" font-size="17" fill="#0f172a">Acute Gastroenteritis with Mild Dehydration</text>
+  <text x="50" y="346" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f2942">Procedures &amp; Hospital Course</text>
+  <text x="50" y="376" font-family="Arial, sans-serif" font-size="14" fill="#334155">• Admitted with watery stools and mild dehydration for 2 days.</text>
+  <text x="50" y="402" font-family="Arial, sans-serif" font-size="14" fill="#334155">• Procedure: IV Fluid Resuscitation with electrolyte monitoring.</text>
+  <text x="50" y="428" font-family="Arial, sans-serif" font-size="14" fill="#334155">• Symptoms resolved within 48 hours; tolerating oral fluids well.</text>
+  <text x="50" y="490" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f2942">Discharge Medications</text>
+  <text x="50" y="520" font-family="Arial, sans-serif" font-size="14" fill="#334155">• Oral Rehydration Salts (ORS Sachet) — 200 mL after each loose stool</text>
+  <text x="50" y="546" font-family="Arial, sans-serif" font-size="14" fill="#334155">• Continue regular home Diabetes and Hypertension medicines.</text>
+  <text x="50" y="610" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f2942">Follow-Up Instructions</text>
+  <text x="50" y="640" font-family="Arial, sans-serif" font-size="14" fill="#334155">Soft diet, adequate hydration, review in General Medicine OPD after 7 days.</text>
+  <text x="50" y="950" font-family="Arial, sans-serif" font-size="12" fill="#64748b">DEMO DISCHARGE SUMMARY — FICTIONAL RECORD FOR CAREBRIDGE PROTOTYPE</text>
+</svg>

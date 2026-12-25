@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+
+# Local databases
+prisma/*.db
+prisma/*.db-*
+prisma/*.db.bak
+*.sqlite
+*.sqlite3
+
+# Uploaded patient documents (keep fictional storage/samples/)
+storage/uploads/
+
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+tsconfig.tsbuildinfo
+
+# Test & debug artifacts
+test-results/
+playwright-results/
+playwright-report/
+pw-verify-out/
+pw-carebridge-out/
+coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
